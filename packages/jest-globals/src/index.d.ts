@@ -139,14 +139,14 @@ export declare namespace jest {
 	 */
 	function setSystemTime(now?: number | DateTime): void;
 	/**
-	 * When mocking time, Date.now() will also be mocked. If you for some
+	 * When mocking time, DateTime.now() will also be mocked. If you for some
 	 * reason need access to the real current time, you can invoke this
 	 * function.
 	 *
 	 * > Note: This function is only available when using modern fake timers
 	 * > implementation
 	 */
-	function getRealSystemTime(): number;
+	function getRealSystemTime(): DateTime;
 	/**
 	 * Mocks a module with an auto-mocked version when it is being required.
 	 */
@@ -249,9 +249,10 @@ export declare namespace jest {
 	 */
 	function isolateModules(fn: () => void): typeof jest;
 	/**
-	 * Exhausts the micro-task queue (usually interfaced in node via process.nextTick).
+	 * Runs failed tests n-times until they pass or until the max number of
+	 * retries is exhausted.
 	 */
-	function runAllTicks(): typeof jest;
+	function retryTimes(numRetries: number, options?: RetryTimesOptions): typeof jest;
 	/**
 	 * Exhausts the macro-task queue (i.e., all tasks queued by `delay`).
 	 *
@@ -540,6 +541,22 @@ export declare namespace jest {
 		 */
 		equals(this: void, a: any, b: any, customTesters?: EqualityTester[], strictCheck?: boolean): boolean;
 		[other: string]: any;
+	}
+
+	interface RetryTimesOptions {
+		/**
+		 * Logs the errors that caused the test to fail before each retry.
+		 */
+		logErrorsBeforeRetry?: boolean;
+		/**
+		 * Number of milliseconds to wait before each retry.
+		 */
+		waitBeforeRetry?: number;
+		/**
+		 * Retries a failed test right away instead of after the other tests in
+		 * its describe block.
+		 */
+		retryImmediately?: boolean;
 	}
 
 	interface ExpectExtendMap {
