@@ -254,7 +254,6 @@ export type ProjectConfig = {
 	clearMocks: boolean;
 	displayName?: DisplayName;
 	fakeTimers: FakeTimers;
-	filter?: Path;
 	id: string;
 	injectGlobals: boolean;
 	mockDataModel: boolean;

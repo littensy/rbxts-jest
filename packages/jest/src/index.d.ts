@@ -1,4 +1,3 @@
-import Emittery from "@rbxts/emittery";
 import { Argv, GlobalConfig, InitialOptions, Path, ProjectConfig } from "./config";
 
 // Types
@@ -110,6 +109,9 @@ interface TestCaseResult {
 interface Reporter {
 	onTestResult?(test: Test, testResult: TestResult, aggregatedResult: AggregatedResult): Promise<void> | void;
 	onTestFileResult?(test: Test, testResult: TestResult, aggregatedResult: AggregatedResult): Promise<void> | void;
+	/**
+	 * Jest Roblox 3.18+ no longer calls this method.
+	 */
 	onTestCaseResult?(test: Test, testCaseResult: TestCaseResult): Promise<void> | void;
 	onRunStart(results: AggregatedResult, options: { estimatedTime: number; showStatus: boolean }): Promise<void> | void;
 	onTestStart?(test: Test): Promise<void> | void;
@@ -148,10 +150,10 @@ type State = {
 	interrupted: boolean;
 };
 
-export class TestWatcher extends Emittery<{ change: State }> {
+export class TestWatcher {
 	state: State;
 	constructor({ isWatchMode }: { isWatchMode: boolean });
-	setState(state: State): Promise<void>;
+	setState(state: State): void;
 	isInterrupted(): boolean;
 	isWatchMode(): boolean;
 }
