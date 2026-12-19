@@ -32,6 +32,11 @@
 // File: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/4d1bc194ece739cc2aff2cae58888a864c51c76a/types/jest/index.d.ts
 
 export declare const expect: jest.Expect;
+/**
+ * The same `expect` object, typed for use with custom matchers added through
+ * `expect.extend`.
+ */
+export declare const expectExtended: jest.Expect;
 
 export declare const beforeAll: jest.Lifecycle;
 export declare const beforeEach: jest.Lifecycle;
@@ -122,7 +127,7 @@ export declare namespace jest {
 	 * been scheduled, they will be cleared and will never have the opportunity
 	 * to execute in the future.
 	 */
-	function clearAllTimers(): typeof jest;
+	function clearAllTimers(): void;
 	/**
 	 * Returns the number of fake timers still left to run.
 	 */
@@ -264,20 +269,20 @@ export declare namespace jest {
 	 * order to synchronously assert about some behavior that would only happen after
 	 * the `delay` callbacks executed. See the Timer mocks doc for more information.
 	 */
-	function runAllTimers(): typeof jest;
+	function runAllTimers(): void;
 	/**
 	 * Executes only the macro-tasks that are currently pending (i.e., only the
 	 * tasks that have been queued by setTimeout() or setInterval() up to this point).
 	 * If any of the currently pending macro-tasks schedule new macro-tasks,
 	 * those new tasks will not be executed by this call.
 	 */
-	function runOnlyPendingTimers(): typeof jest;
+	function runOnlyPendingTimers(): void;
 	/**
 	 * Advances all timers by msToRun milliseconds. All pending "macro-tasks" that have been
 	 * queued via setTimeout() or setInterval(), and would be executed within this timeframe
 	 * will be executed.
 	 */
-	function advanceTimersByTime(msToRun: number): typeof jest;
+	function advanceTimersByTime(msToRun: number): void;
 	/**
 	 * Advances all timers by the needed milliseconds so that only the next
 	 * timeouts/intervals will run. Optionally, you can provide steps, so it
@@ -613,6 +618,12 @@ export declare namespace jest {
 		 */
 		stringContaining(this: void, str: string): AsymmetricMatcher;
 		/**
+		 * `expect.never.closeTo(number, numDigits?)` matches a received number
+		 * that is not close to the expected number. It is the inverse of
+		 * `expect.closeTo`.
+		 */
+		closeTo(this: void, num: number, numDigits?: number): AsymmetricMatcher;
+		/**
 		 * `expect.never.callable()` matches anything that is not callable.
 		 * It is the inverse of `expect.callable`.
 		 */
@@ -731,6 +742,12 @@ export declare namespace jest {
 		 */
 		// tslint:disable-next-line: no-unnecessary-generics
 		objectContaining<E = {}>(this: void, obj: E): AsymmetricMatcher;
+		/**
+		 * Matches a received number that is close to the expected number,
+		 * within `numDigits` digits after the decimal point. `numDigits`
+		 * defaults to 2.
+		 */
+		closeTo(this: void, num: number, numDigits?: number): AsymmetricMatcher;
 		/**
 		 * Matches any string that contains the provided Lua string pattern
 		 */
@@ -892,6 +909,10 @@ export declare namespace jest {
 		 * Used to check that a variable is NaN.
 		 */
 		toBeNaN(this: void): R;
+		/**
+		 * Alias for `toBeNaN`.
+		 */
+		toBeNan(this: void): R;
 		/**
 		 * Used when you want to check that an item is in a list.
 		 * For testing the items in the list, this uses `===`, a strict equality check.
