@@ -1,6 +1,6 @@
 {
 	"name": "@rbxts/jest",
-	"version": "3.16.0-ts.2",
+	"version": "3.21.0-ts.1",
 	"description": "Delightful testing for Roblox TypeScript",
 	"scripts": {
 		"prepublishOnly": "cp ../../README.md . && cp ../../LICENSE.md ."
@@ -26,8 +26,7 @@
 		"roblox-ts"
 	],
 	"dependencies": {
-		"@rbxts-js/jest": "3.16.0-ts.1",
-		"@rbxts/emittery": "workspace:*",
+		"@rbxts-js/jest": "^3.21.0-ts.2",
 		"@rbxts/jest-globals": "workspace:*",
 		"@rbxts/pretty-format": "workspace:*"
 	}

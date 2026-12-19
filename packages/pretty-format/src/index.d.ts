@@ -28,11 +28,10 @@ export function format(val: unknown, options?: OptionsReceived): string;
 export const plugins: {
 	AsymmetricMatcher: NewPlugin;
 	ConvertAnsi: NewPlugin;
-	DOMCollection: NewPlugin;
-	DOMElement: NewPlugin;
-	Immutable: NewPlugin;
 	ReactElement: NewPlugin;
 	ReactTestComponent: NewPlugin;
+	RobloxInstance: NewPlugin;
+	RedactStackTraces: NewPlugin;
 };
 
 export default format;

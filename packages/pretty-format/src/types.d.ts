@@ -42,11 +42,14 @@ export type Options = {
 	highlight: boolean;
 	indent: number;
 	maxDepth: number;
+	maxWidth: number;
 	min: boolean;
 	plugins: Plugins;
 	printBasicPrototype: boolean;
+	printInstanceDefaults: boolean;
 	printInstanceTags: boolean;
 	printFunctionName: boolean;
+	redactStackTracesInStrings: boolean;
 	theme: Theme;
 	useStyledProperties: boolean;
 };
@@ -59,11 +62,14 @@ export interface PrettyFormatOptions {
 	highlight?: boolean;
 	indent?: number;
 	maxDepth?: number;
+	maxWidth?: number;
 	min?: boolean;
 	plugins?: Plugins;
 	printBasicPrototype?: boolean;
+	printInstanceDefaults?: boolean;
 	printInstanceTags?: boolean;
 	printFunctionName?: boolean;
+	redactStackTracesInStrings?: boolean;
 	theme?: ThemeReceived;
 	useStyledProperties?: boolean;
 }
@@ -78,11 +84,14 @@ export type Config = {
 	escapeString: boolean;
 	indent: string;
 	maxDepth: number;
+	maxWidth: number;
 	min: boolean;
 	plugins: Plugins;
 	printBasicPrototype: boolean;
+	printInstanceDefaults: boolean;
 	printInstanceTags: boolean;
 	printFunctionName: boolean;
+	redactStackTracesInStrings: boolean;
 	spacingInner: string;
 	spacingOuter: string;
 	useStyledProperties: boolean;
