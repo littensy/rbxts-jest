@@ -39,12 +39,12 @@ export type DiffOptions = {
 export const EXPECTED_COLOR: (value: string) => string;
 export const RECEIVED_COLOR: (value: string) => string;
 export const INVERTED_COLOR: (value: string) => string;
-export const BOLD_WEIGHT: string;
-export const DIM_COLOR: string;
+export const BOLD_WEIGHT: (value: string) => string;
+export const DIM_COLOR: (value: string) => string;
 
 export const SUGGEST_TO_CONTAIN_EQUAL: string;
 
-export function stringify(object: unknown, maxDepth?: number): string;
+export function stringify(object: unknown, maxDepth?: number, maxWidth?: number): string;
 
 export function highlightTrailingWhitespace(text: string): string;
 
@@ -82,7 +82,21 @@ export function ensureExpectedIsNonNegativeInteger(
 	options?: MatcherHintOptions,
 ): void;
 
-export function diff(a: string, b: string, options?: DiffOptions): string | undefined;
+export function diff(a: unknown, b: unknown, options?: DiffOptions): string | undefined;
+
+/**
+ * Prints a diff of `expected` and `received` when they are diffable,
+ * otherwise prints both values labelled.
+ *
+ * @param expand Prints the full diff instead of only the changed lines.
+ */
+export function printDiffOrStringify(
+	expected: unknown,
+	received: unknown,
+	expectedLabel: string,
+	receivedLabel: string,
+	expand: boolean,
+): string;
 
 export function pluralize(word: string, count: number): string;
 
